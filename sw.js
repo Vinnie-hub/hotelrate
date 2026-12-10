@@ -1,4 +1,4 @@
-const CACHE_NAME = "hotelrate-app-v11";
+const CACHE_NAME = "hotelrate-app-v13";
 
 const FILES_TO_CACHE = [
   "./",

@@ -177,6 +177,7 @@ const HOTELS = [
     flag: "🇬🇧",
     pay: 19.2,
     img: IMG(42),
+    fb: IMG(18), /* shown only until "hotel 42.webp" is added to /assets */
     desc: "Elegant heritage suites featuring classic furnishings and beautiful garden views.",
   },
   {
@@ -185,6 +186,7 @@ const HOTELS = [
     flag: "🇦🇪",
     pay: 20.0,
     img: IMG(43),
+    fb: IMG(32), /* shown only until "hotel 43.webp" is added to /assets */
     desc: "Lavish beachfront property with an infinity pool and stunning sunset views.",
   },
   {
