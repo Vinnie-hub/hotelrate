@@ -1,4 +1,4 @@
-const CACHE_NAME = "hotelrate-app-v10";
+const CACHE_NAME = "hotelrate-app-v11";
 
 const FILES_TO_CACHE = [
   "./",
@@ -6,6 +6,10 @@ const FILES_TO_CACHE = [
   "css/styles.css",
   "js/data.js",
   "js/app.js",
+  "dashboard.html",
+  "css/dashboard.css",
+  "js/dashboard.js",
+  "assets/lipahub-logo.png",
   "manifest.json",
   "assets/hotel%20review%20logo.webp",
   "assets/favicon-192.webp",
@@ -43,7 +47,7 @@ self.addEventListener("fetch", (event) => {
 
   // Pages: network first, fall back to the cached shell when offline
   if (req.mode === "navigate") {
-    event.respondWith(fetch(req).catch(() => caches.match("index.html")));
+    event.respondWith(fetch(req).catch(() => caches.match(req).then((hit) => hit || caches.match("index.html"))));
     return;
   }
 
