@@ -377,7 +377,7 @@
       <div class="f"><label for="pn">Full name</label><input id="pn" maxlength="60" value="${esc(p.name)}" autocomplete="name"></div>
       <div class="fields"><div class="f"><label for="pe">Email</label><input id="pe" type="email" value="${esc(p.email)}" autocomplete="email"></div><div class="f"><label for="pp">Mobile money number</label><input id="pp" inputmode="tel" placeholder="${C().ph}" value="${esc(p.phone)}"></div></div>
       <div id="perr" class="err" role="alert"></div><button class="btn" type="submit">Save profile</button></form>
-    <div class="grid"><div class="card" id="acct"><h2 style="margin-bottom:6px">Your account</h2><p class="hint" style="margin-bottom:14px">HotelRate is powered by Lipahub. Create an account or log in on Lipahub to withdraw your earnings.</p>
+    <div class="grid"><div class="card" id="acct"><h2 style="margin-bottom:6px">Your account</h2><p class="hint" style="margin-bottom:14px">Create an account or log in to withdraw your earnings.</p>
       <div class="abar2">${acctLinks()}</div></div>
     <div class="card"><h3 style="margin-bottom:6px">Country & payouts</h3><p class="hint">${C().flag} ${C().name} · ${cur()} · $1 = ${cur()} ${num(S.rates[cur()])}<br>Minimum withdrawal: ${money(S.minWd)}</p><p style="margin-top:12px"><button type="button" class="btn sec" data-a="country">Change country</button></p></div></div></div>`;
   }
