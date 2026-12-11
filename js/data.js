@@ -985,10 +985,10 @@ const STEPS = [
   ],
   [
     "Pay the activation fee",
-    "Pay a one-time $5 activation fee to activate your account and access the available hotel-review activities.",
+    "Pay a one-time $5 activation fee to activate your account. No further payments required once your account is active.",
   ],
   [
-    "Start reviewing",
-    "Open a hotel, write your review, and earn $2 to $8 for each approved review.",
+    "Start Earning",
+    "Submit reviews, earn for every approved review, and withdraw your earnings directly to your mobile money account.",
   ],
 ];
