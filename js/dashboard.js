@@ -78,7 +78,7 @@
   const canWithdraw = () => isSignedIn();
   let acctNoteOff = false; /* closed with the X for this visit; returns on reload */
   const acctLinks = (cls = "") => `<a class="btn ${cls}" href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer">Register</a><a class="btn sec ${cls}" href="${LOGIN_URL}" target="_blank" rel="noopener noreferrer">Login</a>`;
-  const refNote = () => canWithdraw() || acctNoteOff ? "" : `<div class="alert info refnote" role="note"><span>Register an account or sign in to your account to withdraw your earnings. <a href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer"><b>Register</b></a> · <a href="${LOGIN_URL}" target="_blank" rel="noopener noreferrer"><b>Sign in</b></a></span><button type="button" class="xbtn" data-a="closeref" aria-label="Close note">&times;</button></div>`;
+  const refNote = () => canWithdraw() || acctNoteOff ? "" : `<div class="alert info refnote" role="note"><span>Complete your registration to unlock full access to the platform. <a href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer"><b>Register</b></a> · <a href="${LOGIN_URL}" target="_blank" rel="noopener noreferrer"><b>Sign in</b></a></span><button type="button" class="xbtn" data-a="closeref" aria-label="Close note">&times;</button></div>`;
   function accountDlg() {
     return new Promise((res) => {
       const d = $("#dlg");
@@ -209,7 +209,9 @@
   function vOverview() {
     const w = wallet(), n = daily(), name = S.profile.name.trim();
     const stamps = Array.from({ length: LIMIT }, (_, i) => `<span class="stamp ${i < n ? "on" : ""}">${i < n ? '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>' : ""}</span>`).join("");
+    const inactive = isSignedIn() ? "" : `<div class="alert warn inactive" role="status"><span class="ic" aria-hidden="true"></span><div><b>Account inactive.</b> <span>Complete your registration to unlock full access to the platform.</span></div><a class="btn sm" href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer">Register</a></div>`;
     return `<div class="sec-h"><div><h2>${name ? "Welcome back, " + esc(name.split(" ")[0]) : "Welcome to HotelRate"}</h2></div></div>
+    ${inactive}
     <div class="grid g4">
       ${statCard("Available balance", money(w.avail), "Ready to withdraw", "hero")}
       ${statCard("Total earnings", money(w.earned), "All review rewards")}
@@ -377,7 +379,7 @@
       <div class="f"><label for="pn">Full name</label><input id="pn" maxlength="60" value="${esc(p.name)}" autocomplete="name"></div>
       <div class="fields"><div class="f"><label for="pe">Email</label><input id="pe" type="email" value="${esc(p.email)}" autocomplete="email"></div><div class="f"><label for="pp">Mobile money number</label><input id="pp" inputmode="tel" placeholder="${C().ph}" value="${esc(p.phone)}"></div></div>
       <div id="perr" class="err" role="alert"></div><button class="btn" type="submit">Save profile</button></form>
-    <div class="grid"><div class="card" id="acct"><h2 style="margin-bottom:6px">Your account</h2><p class="hint" style="margin-bottom:14px">Create an account or log in to withdraw your earnings.</p>
+    <div class="grid"><div class="card" id="acct"><h2 style="margin-bottom:6px">Your account</h2><p class="hint" style="margin-bottom:14px">HotelRate is powered by Lipahub. Complete your registration to activate your account and enjoy all platform features.</p>
       <div class="abar2">${acctLinks()}</div></div>
     <div class="card"><h3 style="margin-bottom:6px">Country & payouts</h3><p class="hint">${C().flag} ${C().name} · ${cur()} · $1 = ${cur()} ${num(S.rates[cur()])}<br>Minimum withdrawal: ${money(S.minWd)}</p><p style="margin-top:12px"><button type="button" class="btn sec" data-a="country">Change country</button></p></div></div></div>`;
   }
