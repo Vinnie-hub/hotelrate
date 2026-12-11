@@ -1,5 +1,5 @@
 /* SAMPLE LISTINGS: they show the kind of hotels on offer. Edit freely.
-   Hotel images live in /assets as "hotel 1.webp" ... "hotel 120.webp" */
+   Hotel images live in /assets as "hotel 1.webp" ... "hotel 121.webp" */
 const IMG = (n) => `assets/hotel%20${n}.webp`;
 
 const HOTELS = [
@@ -352,7 +352,7 @@ const HOTELS = [
     city: "Bora Bora, French Polynesia",
     flag: "🇵🇫",
     pay: 7.5,
-    img: IMG(41),
+    img: IMG(121),
     desc: "Exclusive overwater villas with private infinity pools and breathtaking lagoon views.",
   },
   {

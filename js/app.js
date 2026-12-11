@@ -54,6 +54,7 @@
   function render() {
     grid.innerHTML = itemsFor(page).map(card).join("");
     [...dots.children].forEach((d, i) => d.setAttribute("aria-current", String(i === page)));
+    const pc = $("pcount"); if (pc) pc.textContent = `${page + 1} / ${pages}`;
   }
 
   function go(n) {
@@ -170,7 +171,7 @@
 
   /* ---------- Floating buttons: fold captions away after a few seconds ---------- */
   const fabStack = $("fabStack");
-  if (fabStack) setTimeout(() => fabStack.classList.add("compact"), 6000);
+  if (fabStack) setTimeout(() => fabStack.classList.add("compact"), window.matchMedia("(max-width:640px)").matches ? 2500 : 6000);
 
   /* ---------- Header shadow on scroll + footer year ---------- */
   const hd = document.querySelector(".header");
